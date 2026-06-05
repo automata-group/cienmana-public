@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="عميل الويب المطور لسينمانا - ابحث، استعرض، وشاهد أفلامك ومسلسلاتك المفضلة مجاناً بدقة عالية.">
+  <title>سينمانا X - عميل الويب المطور</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-brand" id="brand-logo">
+      <span class="status-indicator-dot"></span>
+      سينمانا X
+    </div>
+    
+    <div class="nav-search">
+      <button class="nav-search-btn" id="search-trigger">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <input type="text" id="search-input" placeholder="ابحث عن الأفلام، المسلسلات أو الممثلين...">
+    </div>
+    
+    <div class="nav-actions" id="nav-actions-container">
+      <button class="btn-secondary" id="open-status-btn">حالة الخدمة</button>
+      <button class="btn-primary" id="open-auth-btn">تسجيل الدخول</button>
+    </div>
+  </header>
+
+  <!-- Advanced Search Panel -->
+  <section class="search-filter-panel">
+    <select class="filter-select" id="filter-category">
+      <option value="">جميع التصنيفات</option>
+    </select>
+    
+    <select class="filter-select" id="filter-year">
+      <option value="">جميع السنوات</option>
+      <option value="2026">2026</option>
+      <option value="2025">2025</option>
+      <option value="2024">2024</option>
+      <option value="2014">2014</option>
+      <option value="2013">2013</option>
+      <option value="2011">2011</option>
+      <option value="2010">2010</option>
+      <option value="2008">2008</option>
+      <option value="1972">1972</option>
+    </select>
+    
+    <div class="interactive-type-pills" id="interactive-type-pills">
+      <button class="type-pill active" data-type-id="">الكل</button>
+      <button class="type-pill" data-type-id="Movie">أفلام</button>
+      <button class="type-pill" data-type-id="Series">مسلسلات</button>
+    </div>
+    
+    <!-- Hidden select input to keep JS binding intact -->
+    <select id="filter-type" style="display: none;">
+      <option value="">كل الأنواع</option>
+      <option value="Movie">أفلام</option>
+      <option value="Series">مسلسلات</option>
+    </select>
+    
+    <button class="btn-primary" id="reset-filters-btn">إعادة تعيين</button>
+  </section>
+
+  <!-- Main Billboard / Hero Slider -->
+  <section class="hero-slider" id="hero-slider-container">
+    <!-- Active slide injected dynamically -->
+  </section>
+
+  <!-- Interactive Categories Chips Bar -->
+  <div class="categories-bar-container">
+    <div class="categories-bar" id="interactive-categories-bar">
+      <button class="category-chip active" data-category-id="">الكل</button>
+      <!-- Dynamically filled with category chips -->
+    </div>
+  </div>
+
+  <!-- Content Rows -->
+  <main>
+    <div class="section-title">
+      <span>الأكثر شعبية وحديثة</span>
+    </div>
+    <section class="movie-row" id="newly-added-row">
+      <!-- Injected movie cards -->
+    </section>
+
+    <div class="section-title" id="search-results-title" style="display:none;">
+      <span>نتائج البحث</span>
+    </div>
+    <section class="movie-row" id="search-results-row" style="display:none;">
+      <!-- Injected search cards -->
+    </section>
+  </main>
+
+  <!-- System Status Sidebar Widget -->
+  <section class="status-widget" id="status-sidebar" style="display: none;">
+    <div class="status-header">
+      <h3>حالة خوادم سينمانا</h3>
+      <span class="status-badge operational" id="overall-status-badge">يعمل بشكل طبيعي</span>
+    </div>
+    <div id="status-components-list">
+      <!-- Server components injected dynamically -->
+    </div>
+  </section>
+
+  <!-- Movie Details Modal -->
+  <div class="modal" id="details-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="close-details-btn">&times;</button>
+      <div class="detail-hero" id="modal-backdrop">
+        <div class="detail-hero-overlay"></div>
+      </div>
+      <div class="detail-body">
+        <h2 class="detail-title" id="modal-title-ar"></h2>
+        <h4 class="detail-sub" id="modal-title-en"></h4>
+        
+        <div class="detail-info">
+          <span class="rating-badge" id="modal-rating"></span>
+          <span id="modal-year"></span>
+          <span id="modal-duration"></span>
+          <span id="modal-kind"></span>
+        </div>
+        
+        <p class="detail-story" id="modal-story"></p>
+        
+        <!-- Video Player Section -->
+        <div class="video-section">
+          <h3 style="margin-bottom: 1rem;">اختر سيرفر البث وجودة التشغيل:</h3>
+          <div class="stream-servers" id="stream-servers-container">
+            <!-- Server qualities button injected dynamically -->
+          </div>
+          
+          <div class="video-player-container">
+            <video id="custom-video-player" controls crossorigin="anonymous" preload="metadata"></video>
+          </div>
+
+          <!-- Translation Selection -->
+          <div class="translation-selection" id="translation-selection-container" style="display: none;">
+            <h4 style="font-size: 0.95rem; color: var(--text-muted);">ملفات الترجمة المتوفرة:</h4>
+            <div class="translation-chips" id="translation-chips-container">
+              <!-- Subtitle options injected dynamically -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Comments Section -->
+        <div class="comments-section">
+          <h3 style="margin-bottom: 1.2rem;">التعليقات والمراجعات</h3>
+          <div class="comment-input-area">
+            <textarea id="comment-textarea" rows="2" placeholder="اكتب تعليقك هنا..."></textarea>
+            <button class="btn-primary" id="submit-comment-btn" style="height: fit-content; align-self: flex-end;">إرسال</button>
+          </div>
+          <div class="comment-list" id="comments-list-container">
+            <!-- Comments list injected dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Account & Auth Modal -->
+  <div class="modal" id="auth-modal">
+    <div class="modal-content" style="max-width: 450px;">
+      <button class="modal-close" id="close-auth-btn">&times;</button>
+      
+      <div class="auth-form" id="login-form-container">
+        <h2 class="auth-form-title">تسجيل الدخول</h2>
+        <div class="form-group">
+          <label for="login-username">اسم المستخدم أو البريد الإلكتروني</label>
+          <input type="text" id="login-username" class="form-control" placeholder="ادخل اسم المستخدم...">
+        </div>
+        <div class="form-group">
+          <label for="login-password">كلمة المرور</label>
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••">
+        </div>
+        <div id="login-error-msg" style="color:var(--primary); font-size:0.9rem; margin-bottom:1rem; text-align:center; display:none;"></div>
+        <button class="btn-primary" id="login-submit-btn" style="width: 100%;">تسجيل الدخول</button>
+        
+        <!-- TV Code Simulation Flow -->
+        <div class="tv-flow-section">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">ترغب بربط حسابك مع شاشة التلفزيون؟</p>
+          <button class="btn-secondary" id="tv-code-generator-btn" style="margin-top: 0.5rem; width: 100%;">توليد كود ربط التلفزيون (Device Flow)</button>
+          <div id="tv-code-display-area" style="display: none;">
+            <div class="tv-code-box" id="tv-auth-code-box">------</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">أدخل هذا الكود في متصفح التلفزيون أو تطبيق Leanback</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">سينمانا X &copy; 2026</div>
+    <div style="font-size: 0.85rem;">
+      تطوير واجهة الويب المتقدمة لسينمانا - جميع الحقوق محفوظة لشبكتي وشركائها.
+    </div>
+    <a href="https://t.me/Android_AppsX" target="_blank" class="btn-secondary" style="text-decoration: none; font-size: 0.85rem; padding: 0.4rem 1rem;">
+      قناة التليجرام
+    </a>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

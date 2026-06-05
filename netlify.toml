@@ -1,0 +1,20 @@
+[[edge_functions]]
+  path = "/api/*"
+  function = "proxy"
+
+[[edge_functions]]
+  path = "/video-proxy/*"
+  function = "proxy"
+
+[[edge_functions]]
+  path = "/subtitle-proxy/*"
+  function = "proxy"
+
+[[edge_functions]]
+  path = "/accounts/*"
+  function = "proxy"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
